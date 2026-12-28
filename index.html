@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="motion-full">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -34,11 +34,12 @@
   <symbol id="logo-html5" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"></path></symbol>
   <symbol id="logo-css" viewBox="0 0 24 24"><path d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"></path></symbol>
 </svg>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="site-header" data-header>
     <div class="container header__inner">
-      <a class="brand" href="#home" aria-label="Ekampreet Singh — home">
+      <a class="brand" href="#home" aria-label="Ekampreet Singh — home" data-anim="chip">
         <span class="brand__mark">ES</span>
         <span class="brand__text">
           <span class="brand__name">Ekampreet Singh</span>
@@ -47,16 +48,16 @@
       </a>
 
       <nav class="nav" aria-label="Primary">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#work">Work</a>
-        <a href="#github">GitHub</a>
-        <a href="#contact">Contact</a>
+        <a href="#home" aria-current="location" data-anim="text" style="--d:.04s">Home</a>
+        <a href="#about" data-anim="text" style="--d:.07s">About</a>
+        <a href="#capabilities" data-anim="text" style="--d:.1s">Capabilities</a>
+        <a href="#work" data-anim="text" style="--d:.13s">Work</a>
+        <a href="#github" data-anim="text" style="--d:.16s">GitHub</a>
+        <a href="#contact" data-anim="text" style="--d:.19s">Contact</a>
       </nav>
 
       <div class="header__actions">
-        <a class="btn btn--cream btn--sm" href="#contact" data-cursor="Say hi" data-magnetic>
+        <a class="btn btn--cream btn--sm" href="#contact" data-cursor="Say hi" data-magnetic data-anim="chip" style="--d:.22s">
           Let&rsquo;s talk
           <span class="btn__dot" aria-hidden="true">
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -92,35 +93,35 @@
       <div class="hero__spot" data-spot aria-hidden="true"></div>
 
       <div class="container hero__inner">
-        <figure class="hero__figure" data-parallax aria-hidden="true">
+        <figure class="hero__figure" data-parallax data-anim="image" style="--d:.08s" aria-hidden="true">
           <img src="assets/hero-portrait.webp" srcset="assets/hero-portrait-640.webp 640w, assets/hero-portrait.webp 1024w" sizes="(max-width: 980px) 90vw, 46vw" alt="" width="1024" height="1280" fetchpriority="high" decoding="async" />
         </figure>
 
         <div class="hero__copy">
-          <p class="eyebrow eyebrow--hero" data-reveal>
+          <p class="eyebrow eyebrow--hero" data-anim="chip">
             <span class="status-dot" aria-hidden="true"></span>
             Hey, I&rsquo;m Ekampreet Singh
           </p>
 
-          <h1 class="hero__title" data-reveal style="--d:.06s">
+          <h1 class="hero__title" data-split data-split-delay="60">
             A designer &amp; builder who judges a product by its <em class="serif">architecture.</em>
           </h1>
 
-          <p class="hero__lede" data-reveal style="--d:.12s">
+          <p class="hero__lede" data-anim="text" style="--d:.16s">
             I build fast, systems-minded web products — where the interface, the data model and the small details agree with each other. React on the front, Python where it earns its place, and an unreasonable interest in how things work under the glass.
           </p>
 
-          <div class="hero__actions" data-reveal style="--d:.18s">
-            <a class="btn btn--accent" href="#contact" data-cursor="Start" data-magnetic>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="#contact" data-cursor="Start" data-magnetic data-anim="chip" style="--d:.22s">
               Start a project
               <span class="btn__dot btn__dot--dark" aria-hidden="true">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </a>
-            <a class="btn btn--ghost" href="#work" data-cursor="View">View featured work</a>
+            <a class="btn btn--ghost" href="#work" data-cursor="View" data-anim="chip" style="--d:.28s">View featured work</a>
           </div>
 
-          <div class="hero__meta" data-reveal style="--d:.24s">
+          <div class="hero__meta" data-anim="text" style="--d:.32s">
             <span class="status-dot" aria-hidden="true"></span>
             Available for freelance
             <span class="hero__meta-sep" aria-hidden="true"></span>
@@ -128,11 +129,11 @@
           </div>
         </div>
 
-        <ul class="hero__services" data-reveal style="--d:.3s">
-          <li><span class="hero__num">01</span><span class="hero__service">Interface design</span></li>
-          <li><span class="hero__num">02</span><span class="hero__service">Full-stack builds</span></li>
-          <li><span class="hero__num">03</span><span class="hero__service">Python &amp; AI systems</span></li>
-          <li><span class="hero__num">04</span><span class="hero__service">Product direction</span></li>
+        <ul class="hero__services">
+          <li data-anim="chip" style="--d:.34s"><span class="hero__num">01</span><span class="hero__service">Interface design</span></li>
+          <li data-anim="chip" style="--d:.39s"><span class="hero__num">02</span><span class="hero__service">Full-stack builds</span></li>
+          <li data-anim="chip" style="--d:.44s"><span class="hero__num">03</span><span class="hero__service">Python &amp; AI systems</span></li>
+          <li data-anim="chip" style="--d:.49s"><span class="hero__num">04</span><span class="hero__service">Product direction</span></li>
         </ul>
       </div>
     </section>
@@ -140,10 +141,10 @@
     <!-- STACK BAND -->
     <section class="band" aria-label="Tools and stack">
       <div class="container">
-        <div class="band__card" data-reveal>
+        <div class="band__card" data-anim="card">
           <div class="band__intro">
-            <span class="label band__status"><span class="status-dot" aria-hidden="true"></span>Currently building</span>
-            <p>TaskSphere 3.0 — <span>a gamified workspace</span></p>
+            <span class="label band__status" data-anim="chip" style="--d:.06s"><span class="status-dot" aria-hidden="true"></span>Currently building</span>
+            <p data-split data-split-delay="90">TaskSphere 3.0 — <span>a gamified workspace</span></p>
           </div>
           <div class="marquee" aria-hidden="true">
             <div class="marquee__track">
@@ -164,31 +165,31 @@
       <div class="container">
         <div class="split">
           <div class="split__left">
-            <p class="eyebrow" data-reveal>Behind the Designs</p>
-            <h2 class="h2" data-reveal style="--d:.06s">
+            <p class="eyebrow" data-anim="chip">Behind the Designs</p>
+            <h2 class="h2" data-split data-split-delay="50">
               Crafting digital <em class="serif">experiences</em> with precision.
             </h2>
-            <div class="signature" data-reveal style="--d:.14s">
-              <img src="assets/portrait.jpg" alt="Portrait of Ekampreet Singh" width="236" height="354" loading="lazy" decoding="async" />
+            <div class="signature" data-anim="card" style="--d:.14s">
+              <img src="assets/portrait.jpg" alt="Portrait of Ekampreet Singh" width="236" height="354" loading="lazy" decoding="async" data-anim="image" />
               <div>
-                <p class="signature__name">Ekampreet Singh</p>
-                <p class="signature__role">Full-stack developer &amp; designer</p>
-                <p class="signature__loc">New Delhi, India</p>
+                <p class="signature__name" data-anim="text" style="--d:.18s">Ekampreet Singh</p>
+                <p class="signature__role" data-anim="text" style="--d:.22s">Full-stack developer &amp; designer</p>
+                <p class="signature__loc" data-anim="text" style="--d:.26s">New Delhi, India</p>
               </div>
             </div>
           </div>
 
           <div class="split__right">
-            <p class="about__lede" data-reveal style="--d:.1s">
+            <p class="about__lede" data-split data-split-delay="80">
               I work the whole surface of a product: the visual system, the React that ships it, and the Python behind the parts you can't see.
             </p>
-            <p data-reveal style="--d:.16s">
+            <p data-anim="text" style="--d:.14s">
               I'm Ekampreet — a developer and designer who likes the unglamorous part: making the thing actually work. Most of what I build starts as a utility someone needs, not a demo. TaskSphere is the clearest example: a workspace that keeps you on task, then grew accounts, cloud sync, an offline queue and a dragon that keeps score.
             </p>
-            <p data-reveal style="--d:.22s">
+            <p data-anim="text" style="--d:.2s">
               Design is how those survive contact with real people; writing is how they explain themselves. Years of poetry and fiction taught me to control tone, pacing and story — so the interface says one clear thing instead of ten vague ones.
             </p>
-            <a class="text-link" href="#capabilities" data-reveal style="--d:.28s">
+            <a class="text-link" href="#capabilities" data-anim="chip" style="--d:.26s">
               See how I work
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -196,33 +197,33 @@
         </div>
 
         <div class="about__cards">
-          <article class="mini-card" data-reveal>
+          <article class="mini-card" data-anim="card">
             <span class="mini-card__icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
             </span>
-            <h3>UI/UX architecture</h3>
-            <p>Design systems, flows and component libraries that hold up past the mockup.</p>
+            <h3 data-split>UI/UX architecture</h3>
+            <p data-anim="text" style="--d:.08s">Design systems, flows and component libraries that hold up past the mockup.</p>
           </article>
-          <article class="mini-card" data-reveal style="--d:.08s">
+          <article class="mini-card" data-anim="card" style="--d:.07s">
             <span class="mini-card__icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6M13.5 4.5l-3 15"/></svg>
             </span>
-            <h3>Full-stack development</h3>
-            <p>React and Vite on the surface, Supabase and typed data underneath.</p>
+            <h3 data-split data-split-delay="60">Full-stack development</h3>
+            <p data-anim="text" style="--d:.14s">React and Vite on the surface, Supabase and typed data underneath.</p>
           </article>
-          <article class="mini-card" data-reveal style="--d:.16s">
+          <article class="mini-card" data-anim="card" style="--d:.14s">
             <span class="mini-card__icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
             </span>
-            <h3>Python &amp; AI systems</h3>
-            <p>Automation, voice and FastAPI services that connect to real machines.</p>
+            <h3 data-split data-split-delay="120">Python &amp; AI systems</h3>
+            <p data-anim="text" style="--d:.2s">Automation, voice and FastAPI services that connect to real machines.</p>
           </article>
-          <article class="mini-card" data-reveal style="--d:.24s">
+          <article class="mini-card" data-anim="card" style="--d:.21s">
             <span class="mini-card__icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l5-8 3 4 4-7"/><circle cx="6" cy="16" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="14" cy="12" r="1.2"/></svg>
             </span>
-            <h3>Writing &amp; product voice</h3>
-            <p>Tone, pacing and narrative, so the interface says one clear thing.</p>
+            <h3 data-split data-split-delay="180">Writing &amp; product voice</h3>
+            <p data-anim="text" style="--d:.26s">Tone, pacing and narrative, so the interface says one clear thing.</p>
           </article>
         </div>
       </div>
@@ -233,62 +234,62 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow" data-reveal>// 02 — Capabilities</p>
-            <h2 class="h2" data-reveal style="--d:.06s">The stack, and how I <em class="serif">use</em> it.</h2>
+            <p class="eyebrow" data-anim="chip">// 02 — Capabilities</p>
+            <h2 class="h2" data-split data-split-delay="50">The stack, and how I <em class="serif">use</em> it.</h2>
           </div>
-          <p class="section-head__desc" data-reveal style="--d:.12s">
+          <p class="section-head__desc" data-anim="text" style="--d:.12s">
             Three things I do properly — design the interface, build the product around it, and automate the parts that shouldn't need a human.
           </p>
         </div>
 
         <div class="cap-grid">
-          <article class="cap-card" data-tilt data-reveal>
-            <div class="cap-card__top">
+          <article class="cap-card" data-tilt data-anim="card">
+            <div class="cap-card__top" data-anim="text">
               <span class="cap-card__index">// 01</span>
               <span class="cap-card__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19c-4.5 0-8-2.9-8-6.5S7.5 6 12 6s8 2.9 8 6.5-3.5 6.5-8 6.5Z"/><circle cx="8.5" cy="11" r="1.1"/><circle cx="15.5" cy="11" r="1.1"/><path d="M8.8 15.2c1.9 1.3 4.5 1.3 6.4 0"/></svg>
               </span>
             </div>
-            <h3>UI/UX design</h3>
-            <p>Interfaces that explain themselves: hierarchy first, motion second, decoration last. Built as systems, not one-off screens.</p>
+            <h3 data-split>UI/UX design</h3>
+            <p data-anim="text" style="--d:.08s">Interfaces that explain themselves: hierarchy first, motion second, decoration last. Built as systems, not one-off screens.</p>
             <ul class="tags">
-              <li>Design systems</li><li>Flows &amp; wireframes</li><li>Prototyping</li>
+              <li data-anim="chip" style="--d:.1s">Design systems</li><li data-anim="chip" style="--d:.14s">Flows &amp; wireframes</li><li data-anim="chip" style="--d:.18s">Prototyping</li>
             </ul>
           </article>
 
-          <article class="cap-card" data-tilt data-reveal style="--d:.08s">
-            <div class="cap-card__top">
+          <article class="cap-card" data-tilt data-anim="card" style="--d:.07s">
+            <div class="cap-card__top" data-anim="text" style="--d:.07s">
               <span class="cap-card__index">// 02</span>
               <span class="cap-card__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6M13.5 4.5l-3 15"/></svg>
               </span>
             </div>
-            <h3>Front-end &amp; full-stack</h3>
-            <p>React and TypeScript on the surface, Supabase and typed data underneath. Fast by default, responsive by construction.</p>
+            <h3 data-split data-split-delay="60">Front-end &amp; full-stack</h3>
+            <p data-anim="text" style="--d:.14s">React and TypeScript on the surface, Supabase and typed data underneath. Fast by default, responsive by construction.</p>
             <ul class="tags">
-              <li>React + TS</li><li>Tailwind CSS</li><li>Supabase</li>
+              <li data-anim="chip" style="--d:.16s">React + TS</li><li data-anim="chip" style="--d:.2s">Tailwind CSS</li><li data-anim="chip" style="--d:.24s">Supabase</li>
             </ul>
           </article>
 
-          <article class="cap-card" data-tilt data-reveal style="--d:.16s">
-            <div class="cap-card__top">
+          <article class="cap-card" data-tilt data-anim="card" style="--d:.14s">
+            <div class="cap-card__top" data-anim="text" style="--d:.14s">
               <span class="cap-card__index">// 03</span>
               <span class="cap-card__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
               </span>
             </div>
-            <h3>Python &amp; AI systems</h3>
-            <p>Automation, voice and FastAPI services that connect to real machines — desktop control, speech, and LLM plumbing.</p>
+            <h3 data-split data-split-delay="120">Python &amp; AI systems</h3>
+            <p data-anim="text" style="--d:.2s">Automation, voice and FastAPI services that connect to real machines — desktop control, speech, and LLM plumbing.</p>
             <ul class="tags">
-              <li>FastAPI</li><li>Speech &amp; LLMs</li><li>Hardware</li>
+              <li data-anim="chip" style="--d:.22s">FastAPI</li><li data-anim="chip" style="--d:.26s">Speech &amp; LLMs</li><li data-anim="chip" style="--d:.3s">Hardware</li>
             </ul>
           </article>
         </div>
 
-        <div class="constellation" data-constellation data-reveal aria-labelledby="constellation-title">
+        <div class="constellation" data-constellation data-anim="card" aria-labelledby="constellation-title">
           <div class="constellation__head">
-            <h3 class="constellation__title" id="constellation-title">Tech <em class="serif">constellation</em></h3>
-            <p class="constellation__note label">What I reach for · updated whenever something better shows up</p>
+            <h3 class="constellation__title" id="constellation-title" data-split>Tech <em class="serif">constellation</em></h3>
+            <p class="constellation__note label" data-anim="text" style="--d:.1s">What I reach for · updated whenever something better shows up</p>
           </div>
 
           <div class="constellation__stage" data-orbit-stage role="group" aria-label="Tools I use, arranged in two orbits">
@@ -389,9 +390,9 @@
           </div>
 
           <div class="constellation__foot">
-            <p class="constellation__legend"><span class="legend-ring legend-ring--inner" aria-hidden="true"></span>Inner orbit — daily drivers</p>
-            <p class="constellation__legend constellation__legend--outer"><span class="legend-ring" aria-hidden="true"></span>Outer orbit — the full surface</p>
-            <p class="constellation__hint"><span class="hint-hover">Hover a node to inspect</span><span class="hint-tap">Tap a node to identify</span></p>
+            <p class="constellation__legend" data-anim="text"><span class="legend-ring legend-ring--inner" aria-hidden="true"></span>Inner orbit — daily drivers</p>
+            <p class="constellation__legend constellation__legend--outer" data-anim="text" style="--d:.06s"><span class="legend-ring" aria-hidden="true"></span>Outer orbit — the full surface</p>
+            <p class="constellation__hint" data-anim="text" style="--d:.12s"><span class="hint-hover">Hover a node to inspect</span><span class="hint-tap">Tap a node to identify</span></p>
           </div>
         </div>
       </div>
@@ -402,39 +403,39 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow" data-reveal>// 03 — Selected work</p>
-            <h2 class="h2" data-reveal style="--d:.06s">Featured <em class="serif">project</em></h2>
+            <p class="eyebrow" data-anim="chip">// 03 — Selected work</p>
+            <h2 class="h2" data-split data-split-delay="50">Featured <em class="serif">project</em></h2>
           </div>
-          <p class="section-head__desc" data-reveal style="--d:.12s">
+          <p class="section-head__desc" data-anim="text" style="--d:.12s">
             One product, taken from an idea to a live app: accounts, cloud sync, an offline queue, five visual skins and a gamification loop that keeps score.
           </p>
         </div>
 
-        <article class="feature" data-reveal>
+        <article class="feature" data-anim="card">
           <div class="feature__body">
-            <div class="feature__meta">
+            <div class="feature__meta" data-anim="chip" style="--d:.06s">
               <span class="badge badge--live"><span class="status-dot" aria-hidden="true"></span>Live</span>
               <span class="label">Flagship · 2026</span>
             </div>
-            <h3 class="feature__title">TaskSphere Workspace</h3>
-            <p class="feature__desc">
+            <h3 class="feature__title" data-split data-split-delay="60">TaskSphere Workspace</h3>
+            <p class="feature__desc" data-anim="text" style="--d:.12s">
               A gamified productivity workspace where progress is visible: quests, focus rooms, streaks and a dragon that keeps score. Built as a real product — accounts, cloud sync, an offline queue and five visual skins.
             </p>
             <ul class="tags tags--feature">
-              <li>Realtime sync</li><li>Offline queue</li><li>Five skins</li><li>React</li><li>TypeScript</li><li>Supabase</li>
+              <li data-anim="chip" style="--d:.14s">Realtime sync</li><li data-anim="chip" style="--d:.18s">Offline queue</li><li data-anim="chip" style="--d:.22s">Five skins</li><li data-anim="chip" style="--d:.26s">React</li><li data-anim="chip" style="--d:.3s">TypeScript</li><li data-anim="chip" style="--d:.34s">Supabase</li>
             </ul>
             <div class="feature__actions">
-              <a class="btn btn--accent" href="https://tasksphere-workspace-web.vercel.app/" target="_blank" rel="noopener" data-cursor="Launch" data-magnetic>
+              <a class="btn btn--accent" href="https://tasksphere-workspace-web.vercel.app/" target="_blank" rel="noopener" data-cursor="Launch" data-magnetic data-anim="chip" style="--d:.24s">
                 Launch live app
                 <span class="btn__dot btn__dot--dark" aria-hidden="true">
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
               </a>
-              <a class="btn btn--ghost" href="https://github.com/ekampreetsingh-dev/Tasksphere-Workspace-" target="_blank" rel="noopener">Source</a>
+              <a class="btn btn--ghost" href="https://github.com/ekampreetsingh-dev/Tasksphere-Workspace-" target="_blank" rel="noopener" data-anim="chip" style="--d:.3s">Source</a>
             </div>
           </div>
 
-          <div class="feature__media">
+          <div class="feature__media" data-anim="image" style="--d:.12s">
             <div class="shot">
               <div class="shot__bar" aria-hidden="true">
                 <span></span><span></span><span></span>
@@ -442,7 +443,7 @@
               </div>
               <img src="assets/tasksphere.webp" srcset="assets/tasksphere-720.webp 720w, assets/tasksphere.webp 1280w" sizes="(max-width: 980px) 84vw, 560px" alt="TaskSphere Workspace dashboard — campaign ledger, quest counts and focus metrics" width="1280" height="800" loading="lazy" decoding="async" />
             </div>
-            <span class="feature__float label">Dragon keeps score</span>
+            <span class="feature__float label" data-anim="chip" style="--d:.24s">Dragon keeps score</span>
           </div>
         </article>
       </div>
@@ -453,11 +454,11 @@
       <div class="container">
         <div class="github__head">
           <div>
-            <p class="eyebrow" data-reveal>// 04 — GitHub lab</p>
-            <h2 class="h2" data-reveal style="--d:.06s">Live GitHub <em class="serif">repositories</em></h2>
-            <p class="github__sub" data-reveal style="--d:.12s">Pulled straight from the GitHub API every time this page loads — no screenshots, no hand-picked list.</p>
+            <p class="eyebrow" data-anim="chip">// 04 — GitHub lab</p>
+            <h2 class="h2" data-split data-split-delay="50">Live GitHub <em class="serif">repositories</em></h2>
+            <p class="github__sub" data-anim="text" style="--d:.12s">Pulled straight from the GitHub API every time this page loads — no screenshots, no hand-picked list.</p>
           </div>
-          <a class="btn btn--ghost btn--sm" href="https://github.com/ekampreetsingh-dev" target="_blank" rel="noopener" data-reveal style="--d:.16s">
+          <a class="btn btn--ghost btn--sm" href="https://github.com/ekampreetsingh-dev" target="_blank" rel="noopener" data-anim="chip" style="--d:.16s">
             Follow on GitHub
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -466,46 +467,46 @@
         <div class="repo-deck" data-deck>
           <p class="repo-deck__hint" aria-hidden="true">Swipe to browse <span>→</span></p>
           <div class="repo-grid" data-repos aria-live="polite">
-          <article class="repo-card">
+          <article class="repo-card" data-anim="card">
             <div class="repo-card__top">
               <span class="repo-card__icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5V4.5Z"/><path d="M4 4.5A2.5 2.5 0 0 0 6.5 7H20"/></svg>
               </span>
               <span class="repo-card__live"><span class="status-dot" aria-hidden="true"></span>Live</span>
             </div>
-            <h3>Portfolio-Web-</h3>
-            <p>No description yet — see the repository for details.</p>
-            <div class="repo-card__foot">
+            <h3 data-split>Portfolio-Web-</h3>
+            <p data-anim="text" style="--d:.08s">No description yet — see the repository for details.</p>
+            <div class="repo-card__foot" data-anim="text" style="--d:.14s">
               <span class="lang"><i style="--lang:#8A8A8A"></i>Repo</span>
               <a href="https://github.com/ekampreetsingh-dev/Portfolio-Web-" target="_blank" rel="noopener" aria-label="Open Portfolio-Web- on GitHub">Open ↗</a>
             </div>
           </article>
 
-          <article class="repo-card">
+          <article class="repo-card" data-anim="card" style="--d:.07s">
             <div class="repo-card__top">
               <span class="repo-card__icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5V4.5Z"/><path d="M4 4.5A2.5 2.5 0 0 0 6.5 7H20"/></svg>
               </span>
               <span class="repo-card__live"><span class="status-dot" aria-hidden="true"></span>Live</span>
             </div>
-            <h3>Tasksphere-Workspace</h3>
-            <p>A lightweight web productivity suite with an interactive task board and a sleek glassmorphic dark-mode interface — fast, responsive, no framework overhead.</p>
-            <div class="repo-card__foot">
+            <h3 data-split data-split-delay="60">Tasksphere-Workspace</h3>
+            <p data-anim="text" style="--d:.14s">A lightweight web productivity suite with an interactive task board and a sleek glassmorphic dark-mode interface — fast, responsive, no framework overhead.</p>
+            <div class="repo-card__foot" data-anim="text" style="--d:.2s">
               <span class="lang"><i style="--lang:#E34C26"></i>HTML</span>
               <a href="https://github.com/ekampreetsingh-dev/Tasksphere-Workspace" target="_blank" rel="noopener" aria-label="Open Tasksphere-Workspace on GitHub">Open ↗</a>
             </div>
           </article>
 
-          <article class="repo-card">
+          <article class="repo-card" data-anim="card" style="--d:.14s">
             <div class="repo-card__top">
               <span class="repo-card__icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5V4.5Z"/><path d="M4 4.5A2.5 2.5 0 0 0 6.5 7H20"/></svg>
               </span>
               <span class="repo-card__live"><span class="status-dot" aria-hidden="true"></span>Live</span>
             </div>
-            <h3>Tasksphere-Workspace-</h3>
-            <p>TaskSphere Workspace is a high-performance productivity workspace — the current generation with accounts, cloud sync and multiple skins.</p>
-            <div class="repo-card__foot">
+            <h3 data-split data-split-delay="120">Tasksphere-Workspace-</h3>
+            <p data-anim="text" style="--d:.2s">TaskSphere Workspace is a high-performance productivity workspace — the current generation with accounts, cloud sync and multiple skins.</p>
+            <div class="repo-card__foot" data-anim="text" style="--d:.26s">
               <span class="lang"><i style="--lang:#E34C26"></i>HTML</span>
               <a href="https://github.com/ekampreetsingh-dev/Tasksphere-Workspace-" target="_blank" rel="noopener" aria-label="Open Tasksphere-Workspace- on GitHub">Open ↗</a>
             </div>
@@ -520,16 +521,16 @@
     <section class="section contact" id="contact">
       <div class="container">
         <div class="contact__head">
-          <p class="eyebrow" data-reveal>// 05 — Contact</p>
-          <h2 class="h2 h2--xl" data-reveal style="--d:.06s">Get in touch <em class="serif">today.</em></h2>
-          <p class="contact__lede" data-reveal style="--d:.12s">
+          <p class="eyebrow" data-anim="chip">// 05 — Contact</p>
+          <h2 class="h2 h2--xl" data-split data-split-delay="50">Get in touch <em class="serif">today.</em></h2>
+          <p class="contact__lede" data-anim="text" style="--d:.12s">
             Available for freelance web development, custom admin utilities and UI/UX work. Send what you are building — even a rough brief — and I will reply with a plan, usually within a day.
           </p>
         </div>
 
         <div class="contact__grid">
-          <div class="contact__info" data-reveal>
-            <a class="info-row" href="mailto:ekampreetsingh25111@gmail.com">
+          <div class="contact__info">
+            <a class="info-row" href="mailto:ekampreetsingh25111@gmail.com" data-anim="card">
               <span class="info-row__icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
               </span>
@@ -540,7 +541,7 @@
               <span class="info-row__arrow" aria-hidden="true">↗</span>
             </a>
 
-            <a class="info-row" href="https://wa.me/919803522070" target="_blank" rel="noopener">
+            <a class="info-row" href="https://wa.me/919803522070" target="_blank" rel="noopener" data-anim="card" style="--d:.06s">
               <span class="info-row__icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.6 4-2.1 1.7a13 13 0 0 0 6.3 6.3l1.7-2.1 4 1.6V19a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 7.2 2 2 0 0 1 5 4Z"/></svg>
               </span>
@@ -551,7 +552,7 @@
               <span class="info-row__arrow" aria-hidden="true">↗</span>
             </a>
 
-            <a class="info-row" href="https://github.com/ekampreetsingh-dev" target="_blank" rel="noopener">
+            <a class="info-row" href="https://github.com/ekampreetsingh-dev" target="_blank" rel="noopener" data-anim="card" style="--d:.12s">
               <span class="info-row__icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
               </span>
@@ -562,7 +563,7 @@
               <span class="info-row__arrow" aria-hidden="true">↗</span>
             </a>
 
-            <div class="info-row info-row--static">
+            <div class="info-row info-row--static" data-anim="card" style="--d:.18s">
               <span class="info-row__icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
               </span>
@@ -572,10 +573,10 @@
               </span>
             </div>
 
-            <div class="contact__promise">
-              <span class="label">Open for freelance</span>
-              <p>Meaningful work, <em class="serif">made to last.</em></p>
-              <a class="btn btn--cream btn--sm" href="https://wa.me/919803522070" target="_blank" rel="noopener" data-cursor="Book" data-magnetic>
+            <div class="contact__promise" data-anim="card" style="--d:.22s">
+              <span class="label" data-anim="text">Open for freelance</span>
+              <p data-split>Meaningful work, <em class="serif">made to last.</em></p>
+              <a class="btn btn--cream btn--sm" href="https://wa.me/919803522070" target="_blank" rel="noopener" data-cursor="Book" data-magnetic data-anim="chip" style="--d:.16s">
                 Book a call
                 <span class="btn__dot" aria-hidden="true">
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -584,36 +585,36 @@
             </div>
           </div>
 
-          <form class="contact-form" data-contact-form data-reveal style="--d:.1s">
+          <form class="contact-form" data-contact-form data-anim="card" style="--d:.1s">
             <div class="contact-form__head">
-              <h3>Leave a message</h3>
-              <p>Opens your mail app with the details filled in — nothing is stored here.</p>
+              <h3 data-split>Leave a message</h3>
+              <p data-anim="text" style="--d:.08s">Opens your mail app with the details filled in — nothing is stored here.</p>
             </div>
             <div class="form-grid">
-              <label class="field">
+              <label class="field" data-anim="text" style="--d:.12s">
                 <span>Full name</span>
                 <input type="text" name="name" autocomplete="name" placeholder="Your name" required />
               </label>
-              <label class="field">
+              <label class="field" data-anim="text" style="--d:.16s">
                 <span>Email address</span>
                 <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
               </label>
-              <label class="field field--full">
+              <label class="field field--full" data-anim="text" style="--d:.2s">
                 <span>Subject</span>
                 <input type="text" name="subject" placeholder="What are you building?" />
               </label>
-              <label class="field field--full">
+              <label class="field field--full" data-anim="text" style="--d:.24s">
                 <span>Message</span>
                 <textarea name="message" rows="4" placeholder="A rough brief is fine — timeline, scope, links." required></textarea>
               </label>
             </div>
-            <button class="btn btn--accent contact-form__submit" type="submit" data-cursor="Send">
+            <button class="btn btn--accent contact-form__submit" type="submit" data-cursor="Send" data-anim="chip" style="--d:.28s">
               Send message
               <span class="btn__dot btn__dot--dark" aria-hidden="true">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </button>
-            <p class="contact-form__note" data-form-note>Prefer a call? <a href="https://wa.me/919803522070" target="_blank" rel="noopener">+91 98035 22070</a> · Mon–Sat</p>
+            <p class="contact-form__note" data-form-note data-anim="text" style="--d:.32s">Prefer a call? <a href="https://wa.me/919803522070" target="_blank" rel="noopener">+91 98035 22070</a> · Mon–Sat</p>
           </form>
         </div>
       </div>
@@ -623,9 +624,9 @@
   <footer class="footer">
     <div class="container">
       <div class="footer__bottom">
-        <span>© <span data-year>2026</span> Ekampreet Singh</span>
-        <span>Designed &amp; built in New Delhi, India</span>
-        <a class="btn btn--ghost btn--sm" href="#home">Back to top ↑</a>
+        <span data-anim="text">© <span data-year>2026</span> Ekampreet Singh</span>
+        <span data-anim="text" style="--d:.06s">Designed &amp; built in New Delhi, India</span>
+        <a class="btn btn--ghost btn--sm" href="#home" data-anim="chip" style="--d:.12s">Back to top ↑</a>
       </div>
     </div>
   </footer>
@@ -653,7 +654,34 @@
   <canvas class="aura-field" data-aura-field aria-hidden="true"></canvas>
 
   <div class="cursor" data-cursor-root aria-hidden="true">
-    <span class="cursor__ring" data-cursor-ring></span>
+    <span class="cursor__flame" data-cursor-flame>
+      <svg class="cursor__svg cursor__arrow" width="34" height="38" viewBox="0 0 34 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="flame-arrow-grad" x1="4" y1="3" x2="28" y2="35" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FF2E00"/>
+            <stop offset="48%" stop-color="#FF5E00"/>
+            <stop offset="100%" stop-color="#FFC233"/>
+          </linearGradient>
+        </defs>
+        <path d="M4.2 3.2c-.8-.3-1.5.4-1.3 1.2l4.8 18.8c.2.8 1.2 1 1.7.4l2.7-3c1.6 3.7 4.7 6.8 6.4 9.7 1.3-2.6.6-5.2-.9-7.8 2.4 1.6 4.7 2.8 7 3.2-1.4-2.4-3-4.2-4.7-5.6 2.9.6 5.6.3 7.7-.9-2.7-.9-5.2-2.6-6.9-4.4 2.4-.5 4.4-1.6 5.8-3.2L4.2 3.2Z" fill="url(#flame-arrow-grad)" stroke="#0D0D0D" stroke-width="1.35" stroke-linejoin="round"/>
+        <path d="M6.2 6.8 9 17.6" stroke="#FFE8C2" stroke-width="1.5" stroke-linecap="round" opacity=".88"/>
+        <path d="M13.5 14.2c2.2 1.2 4.3 2.5 5.8 4.4-1.8-.3-3.4-1-4.8-2.2" stroke="#FFD15C" stroke-width="1.1" stroke-linecap="round"/>
+        <path class="cursor__ember" d="M23.5 26.8c2.2 2.4 3.9 5.1 6.7 6.9-3.6.3-6.2-1-8.2-3.5-1.1-1.3-.3-3.8 1.5-3.4Z" fill="#FFB82E" stroke="#0D0D0D" stroke-width="1"/>
+      </svg>
+      <svg class="cursor__svg cursor__hand" width="32" height="38" viewBox="0 0 32 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="flame-hand-grad" x1="6" y1="3" x2="26" y2="35" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FF2E00"/>
+            <stop offset="50%" stop-color="#FF6200"/>
+            <stop offset="100%" stop-color="#FFC233"/>
+          </linearGradient>
+        </defs>
+        <path d="M13.2 2.6c1.5 0 2.6 1.1 2.6 2.6v8.1c.7-.5 1.7-.6 2.6-.1.7.4 1.2 1 1.4 1.7.7-.4 1.7-.4 2.5.1.8.4 1.3 1.2 1.4 2 .7-.3 1.6-.2 2.3.3.9.6 1.4 1.6 1.3 2.8-.2 3.1-1 6-2.5 8.5-.9-1.9-1.9-3.3-3.2-4.2.5 2.4-.2 4.9-1.8 7.1-1.1-2-1.8-3.8-2-5.4-1.3 2.2-3.1 4-5.4 5.2.9-2.2 1-4.3.2-6.1-1.8 1.7-3.7 2.8-5.9 3.1 1.5-1.8 2.3-3.7 2.3-5.6-2-1.3-3.7-3-5.1-5.1-.9-1.3-.5-3 .8-3.7 1.1-.6 2.4-.2 3.2.8l1.7 2.1V5.2c0-1.5 1.1-2.6 2.6-2.6Z" fill="url(#flame-hand-grad)" stroke="#0D0D0D" stroke-width="1.35" stroke-linejoin="round"/>
+        <path d="M13.2 4.9v8.4M7.2 18.8c1.1 1.5 2.4 2.7 3.9 3.6" stroke="#FFE8C2" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+        <path class="cursor__ember" d="M14.2 31.2c-.8 1.8-.8 3.6.2 5 1.3-1.4 1.7-3.2.9-5h-1.1Z" fill="#FFC233" stroke="#0D0D0D" stroke-width=".9"/>
+        <path class="cursor__ember cursor__ember--2" d="M25.2 28.4c-.9 2-.7 4 .6 5.5 1.4-1.6 1.7-3.6.6-5.5h-1.2Z" fill="#FF981A" stroke="#0D0D0D" stroke-width=".9"/>
+      </svg>
+    </span>
     <span class="cursor__dot" data-cursor-dot></span>
     <span class="cursor__label" data-cursor-text></span>
   </div>

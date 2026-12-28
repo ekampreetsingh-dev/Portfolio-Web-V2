@@ -1,19 +1,48 @@
 (() => {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fullMotion = document.documentElement.classList.contains('motion-full');
+  const reduceMotion = !fullMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const desktopMQ = window.matchMedia('(min-width: 981px)');
 
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector));
 
-  /* header state */
+  /* header state & active desktop nav pill */
   const header = $('[data-header]');
+  const navLinks = $$('.nav a[href^="#"]');
+  const navTargets = navLinks
+    .map((link) => ({ link, target: $(link.getAttribute('href')) }))
+    .filter((item) => item.target);
   let headerScrolled = null;
+  let activeNavLink = navLinks[0] || null;
+
+  const setActiveNav = (nextLink) => {
+    if (!nextLink || nextLink === activeNavLink) return;
+    activeNavLink = nextLink;
+    navLinks.forEach((link) => {
+      if (link === nextLink) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => setActiveNav(link));
+  });
+
   const setHeader = () => {
     const next = window.scrollY > 16;
-    if (!header || next === headerScrolled) return;
-    headerScrolled = next;
-    header.classList.toggle('is-scrolled', next);
+    if (header && next !== headerScrolled) {
+      headerScrolled = next;
+      header.classList.toggle('is-scrolled', next);
+    }
+    if (navTargets.length) {
+      const probe = window.scrollY + window.innerHeight * 0.35;
+      let current = navTargets[0].link;
+      for (let i = 0; i < navTargets.length; i++) {
+        if (navTargets[i].target.offsetTop <= probe) current = navTargets[i].link;
+      }
+      setActiveNav(current);
+    }
   };
   setHeader();
   window.addEventListener('scroll', setHeader, { passive: true });
@@ -50,20 +79,126 @@
     });
   }
 
-  /* scroll reveals */
-  const revealEls = $$('[data-reveal]');
+  /* scroll progress bar */
+  const progressBar = $('[data-scroll-progress]');
+  if (progressBar && !reduceMotion) {
+    let pRaf = 0;
+    const updateProgress = () => {
+      pRaf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    const onProgressScroll = () => {
+      if (!pRaf) pRaf = requestAnimationFrame(updateProgress);
+    };
+    updateProgress();
+    window.addEventListener('scroll', onProgressScroll, { passive: true });
+    window.addEventListener('resize', onProgressScroll, { passive: true });
+  }
+
+  /* word-by-word kinetic text splitter */
+  const splitWords = (el) => {
+    if (!el || el.dataset.splitDone) return;
+    el.dataset.splitDone = '1';
+    const fullText = el.textContent.replace(/\s+/g, ' ').trim();
+    if (!fullText) return;
+    el.setAttribute('aria-label', fullText);
+
+    const baseDelay = Number(el.dataset.splitDelay) || 0;
+    const wordInners = [];
+
+    const wrapNode = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const frag = document.createDocumentFragment();
+        const parts = node.textContent.split(/(\s+)/);
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            const outer = document.createElement('span');
+            outer.className = 'word';
+            outer.setAttribute('aria-hidden', 'true');
+            const inner = document.createElement('span');
+            inner.textContent = part;
+            outer.appendChild(inner);
+            wordInners.push(inner);
+            frag.appendChild(outer);
+          }
+        });
+        return frag;
+      }
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        const clone = node.cloneNode(false);
+        clone.setAttribute('aria-hidden', 'true');
+        Array.from(node.childNodes).forEach((child) => clone.appendChild(wrapNode(child)));
+        return clone;
+      }
+      return node.cloneNode(true);
+    };
+
+    const next = document.createDocumentFragment();
+    Array.from(el.childNodes).forEach((child) => next.appendChild(wrapNode(child)));
+    el.replaceChildren(next);
+
+    const total = wordInners.length;
+    const step = total <= 1 ? 0 : Math.min(48, Math.max(20, Math.floor(500 / total)));
+    const outStep = total <= 1 ? 0 : Math.min(24, Math.max(10, Math.floor(220 / total)));
+    wordInners.forEach((inner, i) => {
+      inner.style.setProperty('--wd', `${baseDelay + i * step}ms`);
+      inner.style.setProperty('--wd-out', `${(total - 1 - i) * outStep}ms`);
+    });
+  };
+
+  /* bidirectional scroll reveals */
+  const motionSelector = '[data-reveal], [data-anim], [data-split]';
+  let motionIO = null;
   if ('IntersectionObserver' in window && !reduceMotion) {
-    const io = new IntersectionObserver((entries) => {
+    motionIO = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
+        const el = entry.target;
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
+          el.classList.add('is-visible');
+          el.setAttribute('data-motion-state', 'in');
+        } else {
+          el.classList.remove('is-visible');
+          const state = entry.boundingClientRect.top < 0 ? 'above' : 'below';
+          el.setAttribute('data-motion-state', state);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    revealEls.forEach((el) => io.observe(el));
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+  }
+
+  const registerMotion = (root = document) => {
+    const splitEls = root.matches && root.matches('[data-split]')
+      ? [root, ...$$('[data-split]', root)]
+      : $$('[data-split]', root);
+    if (!reduceMotion) splitEls.forEach(splitWords);
+
+    const els = root.matches && root.matches(motionSelector)
+      ? [root, ...$$(motionSelector, root)]
+      : $$(motionSelector, root);
+
+    if (motionIO) {
+      els.forEach((el) => {
+        if (!el.hasAttribute('data-motion-state')) el.setAttribute('data-motion-state', 'below');
+      });
+      requestAnimationFrame(() => {
+        els.forEach((el) => motionIO.observe(el));
+      });
+    } else {
+      els.forEach((el) => {
+        el.classList.add('is-visible');
+        el.setAttribute('data-motion-state', 'in');
+      });
+    }
+  };
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => registerMotion(document));
   } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
+    window.addEventListener('load', () => registerMotion(document), { once: true });
   }
 
   /* pause offscreen animations */
@@ -281,17 +416,17 @@
     }, { passive: true });
   }
 
-  /* custom cursor: hollow orange ring that morphs on hover, precise dot, orange aura */
+  /* custom cursor: modified Flame Cursor (arrow + hand) with velocity tilt and ember aura */
   const cursorEl = $('[data-cursor-root]');
   if (cursorEl && finePointer) {
     const dotEl = $('[data-cursor-dot]', cursorEl);
-    const ringEl = $('[data-cursor-ring]', cursorEl);
+    const flameEl = $('[data-cursor-flame]', cursorEl);
     const textEl = $('[data-cursor-text]', cursorEl);
     const TARGETS = 'a, button, [data-cursor], input, textarea, select';
     let px = -100;
     let py = -100;
-    let rx = px;
-    let ry = py;
+    let prevX = -100;
+    let tilt = 0;
     let frame = 0;
     let lastTs = 0;
     let scrollFrame = 0;
@@ -300,33 +435,22 @@
 
     const placeDot = () => {
       dotEl.style.transform = 'translate3d(' + px + 'px, ' + py + 'px, 0) translate(-50%, -50%)';
-      textEl.style.transform = 'translate3d(' + (px + 22) + 'px, ' + (py + 20) + 'px, 0)';
-    };
-
-    const placeRing = () => {
-      const dx = px - rx;
-      const dy = py - ry;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      const t = Math.min(dist / 130, 1);
-      const sx = (1 + t * 0.26) * (1 + t * 0.2);
-      const sy = (1 + t * 0.26) * (1 - t * 0.14);
-      const angle = dist > 2 ? Math.atan2(dy, dx) * 57.2958 : 0;
-      ringEl.style.transform = 'translate3d(' + rx + 'px, ' + ry + 'px, 0) translate(-50%, -50%) rotate(' + angle + 'deg) scale(' + sx.toFixed(3) + ', ' + sy.toFixed(3) + ')';
+      if (flameEl) {
+        flameEl.style.transform = 'translate3d(' + (px - 4) + 'px, ' + (py - 3) + 'px, 0) rotate(' + tilt.toFixed(1) + 'deg)';
+      }
+      textEl.style.transform = 'translate3d(' + (px + 26) + 'px, ' + (py + 22) + 'px, 0)';
     };
 
     const glide = (ts) => {
       const dt = lastTs ? Math.min(50, ts - lastTs) : 16.7;
       lastTs = ts;
-      const k = 1 - Math.pow(0.78, dt / 16.7);
-      rx += (px - rx) * k;
-      ry += (py - ry) * k;
-      placeRing();
-      if (Math.abs(px - rx) > 0.4 || Math.abs(py - ry) > 0.4) {
+      tilt *= Math.pow(0.84, dt / 16.7);
+      placeDot();
+      if (Math.abs(tilt) > 0.15) {
         frame = requestAnimationFrame(glide);
       } else {
-        rx = px;
-        ry = py;
-        placeRing();
+        tilt = 0;
+        placeDot();
         frame = 0;
         lastTs = 0;
       }
@@ -358,16 +482,26 @@
 
     document.addEventListener('pointermove', (event) => {
       if (event.pointerType === 'touch') return;
+      const dx = prevX > -90 ? event.clientX - prevX : 0;
+      prevX = event.clientX;
       px = event.clientX;
       py = event.clientY;
+      tilt = Math.max(-14, Math.min(14, dx * 0.55));
       if (!shown) {
         shown = true;
-        rx = px;
-        ry = py;
         document.body.classList.add('has-cursor');
       }
       placeDot();
       start();
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') return;
+      cursorEl.classList.add('is-pressed');
+    }, { passive: true });
+
+    document.addEventListener('pointerup', () => {
+      cursorEl.classList.remove('is-pressed');
     }, { passive: true });
 
     document.addEventListener('pointerover', (event) => {
@@ -817,22 +951,29 @@
     CSS: '#563D7C', Python: '#3572A5', SCSS: '#C6538C', Shell: '#89E051'
   };
 
-  const repoCard = (repo) => {
+  const repoCard = (repo, index = 0) => {
     const card = document.createElement('article');
     card.className = 'repo-card';
+    card.setAttribute('data-anim', 'card');
+    card.style.setProperty('--d', (index * 0.07).toFixed(2) + 's');
 
     const top = document.createElement('div');
     top.className = 'repo-card__top';
     top.innerHTML = '<span class="repo-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5V4.5Z"/><path d="M4 4.5A2.5 2.5 0 0 0 6.5 7H20"/></svg></span><span class="repo-card__live"><span class="status-dot"></span>' + (repo.homepage ? 'Live' : 'Code') + '</span>';
 
     const title = document.createElement('h3');
+    title.setAttribute('data-split', '');
     title.textContent = repo.name;
 
     const desc = document.createElement('p');
+    desc.setAttribute('data-anim', 'text');
+    desc.style.setProperty('--d', '.08s');
     desc.textContent = repo.description || 'No description yet — see the repository for details.';
 
     const foot = document.createElement('div');
     foot.className = 'repo-card__foot';
+    foot.setAttribute('data-anim', 'text');
+    foot.style.setProperty('--d', '.14s');
 
     const lang = document.createElement('span');
     lang.className = 'lang';
@@ -907,8 +1048,11 @@
         .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
         .then((repos) => {
           if (!Array.isArray(repos) || repos.length < 3) return;
-          const cards = repos.filter((repo) => !repo.fork && repo.name !== 'Portfolio-Web').slice(0, 3).map(repoCard);
-          if (cards.length === 3) repoGrid.replaceChildren(...cards);
+          const cards = repos.filter((repo) => !repo.fork && repo.name !== 'Portfolio-Web').slice(0, 3).map((repo, idx) => repoCard(repo, idx));
+          if (cards.length === 3) {
+            repoGrid.replaceChildren(...cards);
+            cards.forEach((card) => registerMotion(card));
+          }
         })
         .catch(() => { /* static fallback already in the markup */ })
         .finally(() => clearTimeout(timer));
